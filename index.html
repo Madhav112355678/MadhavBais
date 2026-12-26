@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio — developer, projects, and an interactive terminal to learn more about me." />
+  <title>Your Name — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <!-- ==================== NAV ==================== -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#home" aria-label="Go to top">
+      <span class="nav__brand-mark">&gt;_</span>
+      <span class="nav__brand-name" id="nav-name">your.name</span>
+    </a>
+
+    <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <a class="nav__link" href="#about">About</a>
+      <a class="nav__link" href="#projects">Projects</a>
+      <a class="nav__link" href="#skills">Skills</a>
+      <a class="nav__link" href="#experience">Experience</a>
+      <a class="nav__link" href="#contact">Contact</a>
+      <button class="nav__terminal-btn" id="open-terminal-btn" type="button" aria-label="Open terminal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Terminal</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <main id="home" class="hero">
+    <div class="hero__scene" id="scene-wrap" aria-hidden="true">
+      <canvas id="scene-canvas"></canvas>
+      <div class="hero__scene-vignette"></div>
+    </div>
+
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow">
+        <span class="eyebrow__line"></span>
+        <span id="hero-availability">Available for opportunities</span>
+      </p>
+
+      <p class="hero__greeting">Hi, I'm</p>
+      <h1 class="hero__name" id="hero-name">
+        <span class="hero__name-main">Your Name</span>
+      </h1>
+      <p class="hero__role">
+        <span class="hero__role-prefix">I build</span>
+        <span class="hero__role-dynamic" id="hero-role">thoughtful things for the web.</span>
+      </p>
+
+      <p class="hero__tagline" id="hero-tagline">
+        A short tagline about what you do and what you care about. This is placeholder text you can replace in <code>data.js</code>.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projects">
+          <span>View projects</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button class="btn btn--ghost" id="hero-terminal-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Ask the terminal</span>
+        </button>
+      </div>
+
+      <div class="hero__meta">
+        <div class="hero__meta-item">
+          <span class="hero__meta-label">Based in</span>
+          <span class="hero__meta-value" id="hero-location">Your City</span>
+        </div>
+        <div class="hero__meta-divider" aria-hidden="true"></div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-label">Focus</span>
+          <span class="hero__meta-value" id="hero-focus">Web / Software</span>
+        </div>
+        <div class="hero__meta-divider" aria-hidden="true"></div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-label">Say hi</span>
+          <a class="hero__meta-value hero__meta-link" id="hero-email" href="mailto:you@example.com">you@example.com</a>
+        </div>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#about" aria-label="Scroll to about section">
+      <span class="hero__scroll-line"></span>
+      <span class="hero__scroll-text">Scroll</span>
+    </a>
+
+    <aside class="hero__socials" id="hero-socials" aria-label="Social links">
+      <!-- Filled by JS -->
+    </aside>
+  </main>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section" id="about" aria-labelledby="about-heading">
+    <div class="section__inner">
+      <div class="section__heading">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span class="eyebrow__text">01 / About</span></p>
+        <h2 class="section__title" id="about-heading">A bit about me<span class="accent-dot">.</span></h2>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__visual reveal">
+          <div class="about__portrait">
+            <div class="about__portrait-frame">
+              <div class="about__portrait-inner" id="about-portrait">
+                <!-- Replace with an <img> in data.js / here, or keep the monogram -->
+                <div class="about__monogram" id="about-monogram">YN</div>
+                <div class="about__portrait-scan" aria-hidden="true"></div>
+              </div>
+              <div class="about__portrait-corner about__portrait-corner--tl" aria-hidden="true"></div>
+              <div class="about__portrait-corner about__portrait-corner--br" aria-hidden="true"></div>
+            </div>
+            <div class="about__portrait-caption">
+              <span class="about__caption-dot"></span>
+              <span id="about-caption">Building with curiosity.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about__content reveal">
+          <div class="about__text" id="about-bio">
+            <p>
+              This is where your bio goes. Write a few lines about who you are, what you enjoy building,
+              and what drives you. Keep it human and specific.
+            </p>
+            <p>
+              You can add more paragraphs here. The goal is to give visitors a quick sense of the person
+              behind the work.
+            </p>
+          </div>
+
+          <div class="about__facts" id="about-facts">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="about__cta-row">
+            <a class="inline-link" id="about-resume" href="#contact">
+              <span>Get in touch</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section class="section section--tinted" id="projects" aria-labelledby="projects-heading">
+    <div class="section__inner">
+      <div class="section__heading section__heading--row">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span><span class="eyebrow__text">02 / Projects</span></p>
+          <h2 class="section__title" id="projects-heading">Selected work<span class="accent-dot">.</span></h2>
+        </div>
+        <p class="section__lede">A few things I've built. Ask the <button class="text-trigger" id="projects-terminal-trigger" type="button">terminal</button> for details.</p>
+      </div>
+
+      <div class="projects__grid" id="projects-grid">
+        <!-- Project cards filled by JS from data.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section class="section" id="skills" aria-labelledby="skills-heading">
+    <div class="section__inner">
+      <div class="section__heading">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span class="eyebrow__text">03 / Skills</span></p>
+        <h2 class="section__title" id="skills-heading">Tools &amp; craft<span class="accent-dot">.</span></h2>
+        <p class="section__lede">The technologies I use to bring ideas to life.</p>
+      </div>
+
+      <div class="skills__grid" id="skills-grid">
+        <!-- Skill groups filled by JS from data.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section class="section section--tinted" id="experience" aria-labelledby="experience-heading">
+    <div class="section__inner">
+      <div class="section__heading">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span class="eyebrow__text">04 / Experience</span></p>
+        <h2 class="section__title" id="experience-heading">The journey so far<span class="accent-dot">.</span></h2>
+      </div>
+
+      <div class="timeline" id="experience-list">
+        <!-- Timeline items filled by JS from data.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section section--contact" id="contact" aria-labelledby="contact-heading">
+    <div class="section__inner">
+      <div class="contact__grid">
+        <div class="contact__intro">
+          <p class="eyebrow"><span class="eyebrow__line"></span><span class="eyebrow__text">05 / Contact</span></p>
+          <h2 class="section__title contact__title" id="contact-heading">Let's build something<span class="accent-dot">.</span></h2>
+          <p class="contact__lede" id="contact-lede">
+            Got a project in mind, a question, or just want to say hello? My inbox is open.
+            You can also ask the terminal anything about me.
+          </p>
+          <a class="contact__email" id="contact-email" href="mailto:you@example.com">
+            <span class="contact__email-label">Email me at</span>
+            <span class="contact__email-value" id="contact-email-value">you@example.com</span>
+          </a>
+        </div>
+
+        <div class="contact__panel reveal">
+          <div class="contact__panel-header">
+            <span class="contact__panel-dot"></span>
+            <span>Find me elsewhere</span>
+          </div>
+          <div class="contact__links" id="contact-links">
+            <!-- Filled by JS -->
+          </div>
+          <div class="contact__terminal-nudge">
+            <div class="contact__terminal-nudge-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 7l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <p class="contact__terminal-nudge-title">Prefer a conversation?</p>
+              <p class="contact__terminal-nudge-text">Open the terminal and ask me anything.</p>
+            </div>
+            <button class="btn btn--small" id="contact-terminal-btn" type="button">Open terminal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__left">
+        <span class="footer__brand" id="footer-name">Your Name</span>
+        <span class="footer__sep" aria-hidden="true">/</span>
+        <span class="footer__note">Built with care &amp; a bit of Three.js</span>
+      </p>
+      <p class="footer__right">
+        <span class="footer__year" id="footer-year"></span>
+        <span class="footer__sep" aria-hidden="true">·</span>
+        <button class="footer__top" id="back-to-top" type="button">Back to top ↑</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== TERMINAL ==================== -->
+  <div class="terminal" id="terminal" role="dialog" aria-label="Interactive terminal" aria-modal="false">
+    <div class="terminal__chrome">
+      <div class="terminal__dots" aria-hidden="true">
+        <button class="terminal__dot terminal__dot--close" id="terminal-close-dot" type="button" aria-label="Close terminal" tabindex="-1"></button>
+        <span class="terminal__dot terminal__dot--min"></span>
+        <button class="terminal__dot terminal__dot--max" id="terminal-expand-dot" type="button" aria-label="Expand terminal" tabindex="-1"></button>
+      </div>
+      <div class="terminal__title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span id="terminal-title">visitor@portfolio:~</span>
+      </div>
+      <div class="terminal__chrome-actions">
+        <button class="terminal__chrome-btn" id="terminal-clear" type="button" aria-label="Clear terminal" title="Clear">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="terminal__chrome-btn" id="terminal-minimize" type="button" aria-label="Minimize terminal" title="Minimize">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="terminal__body" id="terminal-body">
+      <div class="terminal__output" id="terminal-output" aria-live="polite">
+        <!-- Messages injected by JS -->
+      </div>
+    </div>
+
+    <div class="terminal__suggestions" id="terminal-suggestions" aria-label="Suggested questions">
+      <!-- Chips injected by JS -->
+    </div>
+
+    <form class="terminal__input-row" id="terminal-form" autocomplete="off">
+      <label class="terminal__prompt" for="terminal-input" id="terminal-prompt-label">
+        <span class="terminal__prompt-user">visitor</span><span class="terminal__prompt-at">@</span><span class="terminal__prompt-host">portfolio</span><span class="terminal__prompt-colon">:</span><span class="terminal__prompt-path">~</span><span class="terminal__prompt-dollar">$</span>
+      </label>
+      <input class="terminal__input" id="terminal-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ask me anything..." aria-label="Type a question or command" />
+      <button class="terminal__send" type="submit" aria-label="Send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Floating terminal launcher (visible when terminal is minimized) -->
+  <button class="terminal-launcher" id="terminal-launcher" type="button" aria-label="Open terminal" aria-expanded="false" aria-controls="terminal">
+    <span class="terminal-launcher__icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 7l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </span>
+    <span class="terminal-launcher__label">ask_me.sh</span>
+    <span class="terminal-launcher__ping" aria-hidden="true"></span>
+  </button>
+
+  <!-- Scripts: Three.js (module) + main app -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
